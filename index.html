@@ -1,325 +1,807 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sally Gao | Senior Operations & Digital Transformation Professional specializing in business analytics, automation, and strategic execution.">
-    <title>Sally Gao | Strategy · Analytics · Automation</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <div class="ambient-glow" aria-hidden="true"></div>
-    <div class="noise-layer" aria-hidden="true"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Sally Gao — Business Analytics · Digital Transformation</title>
+    <style>
+      :root{
+        color-scheme: dark;
+        /* Deep navy + gold palette — deep-sea navy ground, brilliant gold
+           for headings, labels, numbers, links and hairline rules; body
+           text in warm off-white so it stays readable on the navy. */
+        --bg:#081426;
+        --bg-soft:#0C1E38;
+        --surface:#0F2544;
+        --ink:#F3EDE0;
+        --ink-soft:#D9D2BF;
+        --muted:#A79E8A;
+        --gold:#D4AF37;
+        --gold-bright:#E9C766;
+        --navy:#D4AF37;
+        --navy-deep:#040B18;
+        --bronze:#D4AF37;
+        --bronze-soft:#E9C766;
+        --line:rgba(212,175,55,.26);
+        --line-strong:rgba(212,175,55,.55);
+        --chip:#13294B;
+        --on-navy:#081426;
+        --on-navy-soft:#CFC8B4;
+        --contact-ink:#F4EDDF;
+        --shadow:0 18px 44px rgba(0,0,0,.5);
 
-    <header class="site-header">
-        <div class="container nav-shell">
-            <a class="brand" href="#home" aria-label="Sally Gao home">
-                <span class="brand-mark">SG</span>
-                <span class="brand-text">
-                    <strong>Sally Gao</strong>
-                    <small data-i18n="brand_subtitle">Strategy × Analytics × Automation</small>
-                </span>
-            </a>
+        /* ---- Standardised type scale (desktop) ----
+           One scale, applied to every element on the page. */
+        --fs-h1:36px;
+        --fs-h2:30px;
+        --fs-h3:20px;
+        --fs-body:16px;
+        --fs-small:14px;
+        --lh:1.6;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;color:var(--ink);
+        background:
+          radial-gradient(1100px 520px at 85% -8%, rgba(212,175,55,.07), transparent 60%),
+          var(--bg);
+        font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+        font-size:var(--fs-body);line-height:var(--lh);
+        -webkit-font-smoothing:antialiased;
+        /* Light copy deterrent: page text cannot be selected or callout-copied.
+           Links and buttons stay fully usable; the email Copy button uses
+           the clipboard API, not text selection, so it keeps working. */
+        -webkit-user-select:none;
+        user-select:none;
+        -webkit-touch-callout:none;
+      }
+      ::selection{background:var(--bronze-soft);color:var(--navy-deep)}
+      a{color:var(--gold)}
+      img{display:block;max-width:100%}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
 
-            <nav class="site-nav" aria-label="Primary navigation">
-                <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="#about" data-i18n="nav_about">About</a></li>
-                    <li><a href="#work" data-i18n="nav_work">Work</a></li>
-                    <li><a href="#capabilities" data-i18n="nav_capabilities">Capabilities</a></li>
-                    <li><a href="#timeline" data-i18n="nav_timeline">Timeline</a></li>
-                    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-                </ul>
-            </nav>
+      /* Type scale — the only sizes used anywhere on the page */
+      h1{font-size:var(--fs-h1);line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0;color:var(--gold);text-shadow:0 0 26px rgba(212,175,55,.22)}
+      h2{font-size:var(--fs-h2);line-height:1.3;font-weight:700;letter-spacing:-.005em;margin:0;color:var(--gold)}
+      h3{font-size:var(--fs-h3);line-height:1.35;font-weight:700;margin:0;color:var(--gold)}
+      p{font-size:var(--fs-body);line-height:var(--lh)}
+      .small{font-size:var(--fs-small);line-height:1.55}
+      .label{
+        font-size:var(--fs-small);font-weight:700;letter-spacing:.12em;
+        text-transform:uppercase;color:var(--bronze);
+      }
 
-            <div class="language-switcher" aria-label="Language switcher">
-                <button class="lang-btn is-active" type="button" data-lang="en">EN</button>
-                <button class="lang-btn" type="button" data-lang="zh">中</button>
-                <button class="lang-btn" type="button" data-lang="ja">日</button>
-            </div>
-        </div>
+      /* ---------- Top bar ---------- */
+      .topbar{
+        position:sticky;top:0;z-index:40;
+        background:color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+      .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink)}
+      .brand b{font-size:var(--fs-h3);font-weight:700;letter-spacing:.01em;color:var(--gold)}
+      .brand span{font-size:var(--fs-small);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+      nav.main{display:flex;gap:4px}
+      nav.main a{
+        text-decoration:none;color:var(--ink-soft);font-size:var(--fs-small);font-weight:700;
+        padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;
+      }
+      nav.main a:hover{color:var(--ink);background:var(--bg-soft)}
+      nav.main a.active{color:var(--bronze);box-shadow:inset 0 -2px 0 var(--bronze)}
+
+      /* ---------- Hero (desktop: text | portrait side by side) ---------- */
+      .hero{border-bottom:1px solid var(--line)}
+      .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:0;align-items:stretch}
+      .hero-copy{padding:72px 56px 64px 0;display:flex;flex-direction:column;justify-content:center}
+      .hero-role{
+        margin:0 0 20px;display:flex;align-items:center;gap:12px;
+      }
+      .hero-role::before{content:"";width:34px;height:1px;background:var(--bronze)}
+      .hero-name-sub{font-size:var(--fs-body);color:var(--ink-soft);margin:10px 0 26px}
+      .hero-lede{font-size:var(--fs-body);color:var(--ink-soft);margin:0 0 34px;max-width:34em}
+      .hero-lede strong{color:var(--ink);font-weight:700}
+      .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+      .btn{
+        display:inline-flex;align-items:center;gap:8px;min-height:48px;
+        padding:12px 22px;border-radius:6px;font-size:var(--fs-body);font-weight:700;
+        text-decoration:none;border:1px solid var(--navy);cursor:pointer;
+        font-family:inherit;
+      }
+      .btn-solid{background:var(--gold);color:var(--on-navy);border-color:var(--gold)}
+      .btn-solid:hover{background:var(--gold-bright);border-color:var(--gold-bright);box-shadow:0 0 22px rgba(212,175,55,.28)}
+      .btn-line{background:transparent;color:var(--gold);border-color:var(--line-strong)}
+      .btn-line:hover{background:var(--bg-soft);border-color:var(--gold)}
+      .hero-meta{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 34px}
+      .hero-meta div{font-size:var(--fs-small);color:var(--muted);line-height:1.55}
+      .hero-meta b{display:block;color:var(--ink);font-size:var(--fs-body);font-weight:700}
+      .hero-photo{position:relative;min-height:560px;margin:0;border-left:1px solid var(--line-strong)}
+      .hero-photo img{
+        position:absolute;inset:0;width:100%;height:100%;
+        object-fit:cover;object-position:center 22%;
+      }
+      .hero-photo figcaption{
+        position:absolute;left:22px;bottom:22px;z-index:2;
+        background:var(--surface);border:1px solid var(--line);
+        padding:12px 18px;border-radius:6px;box-shadow:var(--shadow);
+        font-size:var(--fs-small);line-height:1.55;color:var(--ink-soft);max-width:300px;
+      }
+      .hero-photo figcaption b{color:var(--ink)}
+
+      /* ---------- Stats strip ---------- */
+      .stats{border-bottom:1px solid var(--line);background:var(--bg-soft)}
+      .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+      .stat{padding:30px 28px 26px;border-left:1px solid var(--line)}
+      .stat:first-child{border-left:none;padding-left:0}
+      .stat .num{font-size:var(--fs-h2);font-weight:700;color:var(--gold);line-height:1.2}
+      .stat .num em{font-style:normal;color:var(--bronze)}
+      .stat p{margin:6px 0 0;font-size:var(--fs-small);color:var(--muted);line-height:1.55}
+
+      /* ---------- Sections ---------- */
+      section.block{padding:84px 0}
+      section.block.alt{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .sec-head{display:grid;grid-template-columns:280px 1fr;gap:48px;margin-bottom:48px;align-items:start}
+      .sec-label{margin:10px 0 0;display:flex;align-items:center;gap:12px}
+      .sec-label::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+      .sec-head h2{max-width:22em}
+      .sec-body{display:grid;grid-template-columns:280px 1fr;gap:48px}
+      .sec-body .side-note{font-size:var(--fs-small);color:var(--muted);line-height:1.55;margin:4px 0 0}
+      .prose p{margin:0 0 18px;color:var(--ink-soft);max-width:44em}
+      .prose p strong{color:var(--ink)}
+      .prose p:last-child{margin-bottom:0}
+
+      /* Focus — three layers */
+      .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .layer{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px 26px}
+      .layer .no{font-size:var(--fs-small);font-weight:700;color:var(--bronze-soft);float:right}
+      .layer .tag{
+        font-size:var(--fs-small);font-weight:700;letter-spacing:.1em;
+        text-transform:uppercase;color:var(--bronze);margin:6px 0 14px;
+      }
+      .layer p{margin:0;font-size:var(--fs-body);color:var(--ink-soft)}
+
+      /* Work */
+      .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      .work-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:30px 30px 26px;display:flex;flex-direction:column}
+      .work-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+      .work-cat{
+        font-size:var(--fs-small);font-weight:700;letter-spacing:.1em;
+        text-transform:uppercase;color:var(--bronze);
+      }
+      .work-no{font-size:var(--fs-h3);color:var(--line-strong);font-weight:700}
+      .work-card h3{margin:0 0 12px}
+      .work-card p{font-size:var(--fs-body);color:var(--ink-soft);margin:0 0 12px}
+      .work-card .result{
+        margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+        font-size:var(--fs-body);color:var(--ink);
+      }
+      .work-card .result b{
+        color:var(--bronze);font-weight:700;text-transform:uppercase;
+        font-size:var(--fs-small);letter-spacing:.1em;display:block;margin-bottom:3px;
+      }
+
+      /* Demo videos & portal */
+      .video-wrap{
+        position:relative;aspect-ratio:16/9;margin:2px 0 12px;
+        border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--navy-deep);
+      }
+      .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+      .work-card p.video-cap{font-size:var(--fs-small);color:var(--muted);line-height:1.55;margin:0 0 14px}
+      .work-card p.video-cap a{font-weight:700}
+      .demo-head{margin:44px 0 20px;display:flex;align-items:center;gap:12px}
+      .demo-head::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+      /* One demo card now (the website portal moved to Contact), so the
+         row is a single column at a readable width. */
+      .demo-grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:580px}
+
+      /* Capabilities */
+      .cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      .cap{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px 28px 24px}
+      .cap h3{margin:0 0 8px}
+      .cap p{font-size:var(--fs-body);color:var(--ink-soft);margin:0 0 18px}
+      .chips{display:flex;flex-wrap:wrap;gap:8px}
+      .chip{
+        background:var(--chip);border:1px solid var(--line);border-radius:999px;
+        padding:6px 13px;font-size:var(--fs-small);font-weight:700;color:var(--ink);
+      }
+
+      /* Courses & Certifications */
+      .learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      .learn-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px 28px 10px}
+      .learn-card-wide{grid-column:1 / -1}
+      .learn-card h3{margin:0 0 4px}
+      .learn-card .learn-sub{font-size:var(--fs-small);color:var(--muted);margin:0 0 8px;line-height:1.55}
+      .course-list{list-style:none;margin:0;padding:0}
+      .learn-card-wide .course-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+      .course{padding:14px 0;border-top:1px solid var(--line)}
+      .course .course-title{font-size:var(--fs-body);font-weight:700;color:var(--ink);line-height:1.45;margin:0}
+      .course .course-meta{font-size:var(--fs-small);color:var(--muted);line-height:1.55;margin:3px 0 0}
+      .course .course-meta b{color:var(--bronze);font-weight:700}
+
+      /* Timeline */
+      .timeline{border-top:1px solid var(--line)}
+      .t-row{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+      .t-when{font-size:var(--fs-small);font-weight:700;color:var(--bronze);padding-top:5px;letter-spacing:.03em}
+      .t-row h3{margin:0 0 4px}
+      .t-row .org{font-size:var(--fs-body);font-weight:700;color:var(--ink);margin:0 0 8px}
+      .t-row p{font-size:var(--fs-body);color:var(--ink-soft);margin:0;max-width:46em}
+
+      /* Contact band */
+      .contact{background:var(--navy-deep);color:var(--contact-ink);border-top:1px solid var(--line-strong)}
+      .contact-in{padding:72px 0 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+      .contact h2{color:var(--gold)}
+      .contact p{color:var(--on-navy-soft);margin:18px 0 0;max-width:36em}
+      .contact-list{list-style:none;margin:6px 0 0;padding:0}
+      .contact-list li{border-top:1px solid rgba(244,237,223,.18);padding:16px 0}
+      .contact-list li:first-child{border-top:none;padding-top:4px}
+      .contact-list .k{
+        font-size:var(--fs-small);font-weight:700;letter-spacing:.12em;
+        text-transform:uppercase;color:var(--bronze-soft);display:block;margin-bottom:4px;
+      }
+      .contact-list a{color:var(--contact-ink);font-size:var(--fs-body);font-weight:700;text-decoration:none;word-break:break-all}
+      .contact-list a:hover{text-decoration:underline}
+      .contact-list span.val{color:var(--contact-ink);font-size:var(--fs-body);font-weight:700}
+      .copy-btn{
+        margin-left:12px;background:transparent;border:1px solid rgba(244,237,223,.4);color:var(--contact-ink);
+        border-radius:6px;padding:8px 14px;min-height:40px;font-size:var(--fs-small);font-weight:700;cursor:pointer;font-family:inherit;
+      }
+      .copy-btn:hover{border-color:var(--gold);color:var(--gold)}
+      .copy-note{font-size:var(--fs-small);color:var(--bronze-soft);margin-left:10px}
+
+      footer.site{padding:28px 0 40px;font-size:var(--fs-small);color:var(--muted)}
+      footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+      .disclaimer{margin:0;font-size:var(--fs-small);line-height:1.55;color:var(--muted);max-width:64em}
+
+      /* ---------- Mobile layout: deliberately different from desktop ----------
+         Desktop = side-by-side editorial spread with a full-height portrait.
+         Mobile = portrait banner on top, stacked single column, 2×2 stats.
+         Mobile type scale: H1 28 / H2 24 / H3 18 / body 16 / small 13. */
+      @media (max-width: 900px){
+        :root{
+          --fs-h1:28px;
+          --fs-h2:24px;
+          --fs-h3:18px;
+          --fs-body:16px;
+          --fs-small:13px;
+        }
+        .wrap{padding:0 28px}
+        .topbar-in{min-height:0;flex-wrap:wrap;padding-top:10px;padding-bottom:4px;row-gap:2px;justify-content:center;text-align:center}
+        .brand{flex:1 1 100%;justify-content:center;text-align:center}
+        .brand span{display:none}
+        nav.main{order:3;flex:1 1 100%;justify-content:center;gap:0}
+        nav.main a{padding:10px 8px;white-space:nowrap;min-height:44px}
+
+        .hero-grid{grid-template-columns:1fr}
+        .hero-photo{order:-1;min-height:0;height:46vh;max-height:430px;border-left:none;border-bottom:1px solid var(--line-strong)}
+        .hero-photo img{object-position:center 18%}
+        .hero-photo figcaption{left:14px;right:14px;bottom:14px;max-width:none;padding:10px 14px;text-align:left;font-size:12px}
+        /* Caption stays exactly two lines on mobile: name, then the intro
+           on a single unwrapped line. */
+        .hero-photo figcaption .cap-role{white-space:nowrap}
+        .hero-copy{padding:34px 0 42px;text-align:left;align-items:flex-start}
+        .hero-role{justify-content:center;text-align:center;width:100%}
+        .hero-role::before{display:none}
+        .hero-copy h1{text-align:left}
+        .hero-name-sub{margin-bottom:20px;text-align:left}
+        .hero-lede{margin-bottom:28px;text-align:left}
+        .hero-cta{justify-content:flex-start;width:100%}
+        .hero-cta .btn{flex:1;justify-content:center}
+        .hero-meta{gap:14px 24px;justify-content:flex-start;text-align:left;width:100%}
+        .hero-meta div{flex:1 1 40%}
+
+        .stats-grid{grid-template-columns:1fr 1fr}
+        .stat{padding:22px 18px 20px 0;border-left:none}
+        .stat:nth-child(even){border-left:1px solid var(--line);padding-left:18px}
+        .stat:nth-child(n+3){border-top:1px solid var(--line)}
+
+        section.block{padding:56px 0}
+        .sec-head{grid-template-columns:1fr;gap:14px;margin-bottom:34px}
+        .sec-label{margin:0}
+        .sec-label::after{display:none}
+        .sec-body{grid-template-columns:1fr;gap:20px}
+        .layers{grid-template-columns:1fr}
+        .work-grid{grid-template-columns:1fr}
+        .demo-grid{grid-template-columns:1fr}
+        .cap-grid{grid-template-columns:1fr}
+        /* Slightly tighter chips on mobile so short chip pairs (e.g.
+           "HTML / CSS" + "Workflow Automation") stay on one line. */
+        .chips{gap:6px}
+        .chip{padding:5px 10px;font-size:12px}
+        .learn-grid{grid-template-columns:1fr}
+        .learn-card-wide .course-list{grid-template-columns:1fr}
+        .learn-card{padding:24px 22px 6px}
+        nav.main{flex-wrap:wrap;justify-content:center;column-gap:2px}
+        nav.main a{padding:10px 6px}
+        .t-row{grid-template-columns:1fr;gap:6px;padding:22px 0}
+        /* Contact: vertical padding only here, so the side padding comes
+           from .wrap (28px) like every other section — the old shorthand
+           zeroed it out and the text ran flush to the screen edges. */
+        .contact-in{grid-template-columns:1fr;gap:34px;padding-top:52px;padding-bottom:48px}
+        .contact-in>*{min-width:0}
+        .contact-list li{overflow-wrap:anywhere}
+        /* Bottom of the page only: the Contact band and footer sit a little
+           further right on mobile so the first character is never eaten by
+           the screen edge. Top sections keep the standard 28px inset. */
+        .contact .wrap, footer.site .wrap{padding-left:40px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+      }
+      /* Print protection: none of the page content prints. A printout is
+         an otherwise blank page carrying only a watermark and a short
+         protection notice (the .print-notice block) — the profile itself
+         never reaches paper. */
+      .print-notice{display:none}
+      @media print{
+        @page{margin:20mm}
+        html,body{background:#fff !important}
+        .topbar, main{display:none !important}
+        .print-notice{
+          display:block;text-align:center;color:#000;
+          -webkit-print-color-adjust:exact;print-color-adjust:exact;
+        }
+        .print-notice .pn-watermark{
+          position:fixed;top:44%;left:0;right:0;z-index:0;
+          transform:rotate(-22deg);transform-origin:center;
+          font-size:58px;font-weight:700;letter-spacing:.1em;
+          color:rgba(0,0,0,.08);white-space:nowrap;
+        }
+        .print-notice .pn-box{position:relative;z-index:1;padding-top:24vh}
+        .print-notice .pn-title{font-size:20px;font-weight:700;margin:0 0 12px}
+        .print-notice .pn-text{font-size:13px;line-height:1.65;color:#333;max-width:36em;margin:0 auto 20px}
+        .print-notice .pn-line{font-size:12px;line-height:1.6;color:#555;margin:0}
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Print-only notice: never shown on screen. If the page is printed,
+         this is the only thing that comes out — see the @media print rules. -->
+    <div class="print-notice" aria-hidden="true">
+      <div class="pn-watermark">&copy; Sally Gao</div>
+      <div class="pn-box">
+        <p class="pn-title">This page is protected &mdash; printing is not permitted</p>
+        <p class="pn-text">The content of this page is personal information. It may not be printed, copied, reproduced, excerpted, forwarded or altered without the authorisation of the copyright owner.</p>
+        <p class="pn-line">&copy; 2026 Sally Gao. All rights reserved.</p>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top"><b>Sally Gao</b><span>Analytics · Transformation</span></a>
+        <nav class="main" aria-label="Sections">
+          <a href="#profile">Profile</a>
+          <a href="#work">Work</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#learning">Learning</a>
+          <a href="#trajectory">Trajectory</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
     </header>
 
-    <main>
-        <section id="home" class="hero-section">
-            <div class="container hero-grid">
-                <aside class="hero-visual">
-                    <figure class="stage-card stage-card-portrait tilt-card reveal">
-                        <img src="assets/images/pme.png" alt="Professional portrait of Sally Gao" class="portrait-image">
-                        <figcaption class="portrait-caption">
-                            <span data-i18n="portrait_name">Sally Gao</span>
-                            <small data-i18n="portrait_role">Business Analytics · Operations · Digital Transformation</small>
-                        </figcaption>
-                    </figure>
-                </aside>
+    <main id="top">
 
-                <div class="hero-content">
-                    <div class="hero-copy">
-                        <p class="eyebrow" data-i18n="hero_eyebrow">Business Analytics · Risk · Transformation</p>
-                        <h1 data-i18n="hero_title">Simplifying complex operations,<br>sharpening strategic decisions.</h1>
-                        <p class="hero-description" data-i18n="hero_description">
-                            With over a decade of operations management experience, combined with a Bachelor of Information Technology (Business Analytics) from the National University of Singapore, I specialize in business optimization, data analytics, process automation, and digital transformation — helping organizations improve efficiency, reduce costs, and achieve sustainable growth.
-                        </p>
-
-                        <div class="hero-actions">
-                            <a class="button button-primary" href="#work" data-i18n="hero_primary_cta">Explore Selected Work</a>
-                            <a class="button button-secondary" href="#contact" data-i18n="hero_secondary_cta">Discuss Collaboration</a>
-                        </div>
-
-                        <ul class="signal-row" aria-label="Core expertise signals">
-                            <li data-i18n="hero_signal_1">Operational Strategy</li>
-                            <li data-i18n="hero_signal_2">Digital Implementation</li>
-                            <li data-i18n="hero_signal_3">Risk-Aware Design</li>
-                            <li data-i18n="hero_signal_4">Automation Systems</li>
-                        </ul>
-                    </div>
-
-                    <div class="hero-cards">
-                        <div class="stage-card stage-card-main tilt-card reveal">
-                            <p class="card-kicker" data-i18n="stage_kicker">Current Focus</p>
-                            <h2 data-i18n="stage_title">Designing business systems that feel cleaner, faster, and more accountable.</h2>
-                            <div class="metric-stack">
-                                <article>
-                                    <span class="metric-label" data-i18n="stage_metric_1_label">Analytics Layer</span>
-                                    <p data-i18n="stage_metric_1_text">Dashboards, KPI architecture, business intelligence, predictive thinking.</p>
-                                </article>
-                                <article>
-                                    <span class="metric-label" data-i18n="stage_metric_2_label">Transformation Layer</span>
-                                    <p data-i18n="stage_metric_2_text">Digitisation, process redesign, workflow improvement, implementation support.</p>
-                                </article>
-                                <article>
-                                    <span class="metric-label" data-i18n="stage_metric_3_label">Governance Layer</span>
-                                    <p data-i18n="stage_metric_3_text">Risk controls, security thinking, resilience planning, operational discipline.</p>
-                                </article>
-                            </div>
-                        </div>
-
-                        <div class="stage-card stage-card-float reveal">
-                            <p class="card-kicker" data-i18n="float_kicker">Working Style</p>
-                            <p data-i18n="float_text">Grounded in business reality, structured in execution, and selective about where technology actually adds value.</p>
-                        </div>
-                    </div>
-                </div>
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="hero-role label">Business Analytics · People Analytics · Digital Transformation</p>
+            <h1>Sharper strategic decisions, built on data and hands-on experience.</h1>
+            <p class="hero-name-sub">Sally Gao — Singapore</p>
+            <p class="hero-lede">
+              With over a decade in senior HR — spanning decisions, strategy, insurance and data
+              analytics — combined with a
+              <strong>Bachelor of Information Technology (Business Analytics)</strong> from the
+              <strong>National University of Singapore</strong>, I specialise in data analytics,
+              process automation and digital transformation. Very hands-on by nature, I help
+              organisations make sharper decisions, improve efficiency and achieve sustainable growth.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-solid" href="#work">View selected work</a>
+              <a class="btn btn-line" href="#contact">Get in touch</a>
             </div>
-        </section>
-
-        <section id="about" class="content-section">
-            <div class="container split-layout">
-                <div class="section-lead">
-                    <p class="section-tag" data-i18n="about_tag">Profile</p>
-                    <h2 data-i18n="about_title">Not a generic tech profile. A hybrid operator with analytical depth.</h2>
-                </div>
-                <div class="section-body reveal">
-                    <p data-i18n="about_p1">
-                        My experience spans project-site execution and headquarters coordination, giving me a practical understanding of workflow pressure,
-                        reporting friction, resource tradeoffs, and organisational blind spots.
-                    </p>
-                    <p data-i18n="about_p2">
-                        I strengthened that foundation through a Bachelor of Information Technology at the National University of Singapore, focused on
-                        Business Analytics. The result is a profile that combines operational judgment with technical and analytical capability.
-                    </p>
-                    <p data-i18n="about_p3">
-                        I am interested in systems that improve speed and visibility without sacrificing governance. Technology should clarify work, not decorate it.
-                    </p>
-                </div>
+            <div class="hero-meta">
+              <div><b>Current role</b>Senior HR — People &amp; Data Analytics</div>
+              <div><b>Employer</b>Kurihara Kogyo Co., Ltd. · 2013–Present</div>
             </div>
-        </section>
+          </div>
+          <figure class="hero-photo">
+            <img src="assets/portrait.jpg" alt="Portrait of Sally Gao in a navy blazer, standing in a bright office" />
+            <figcaption>
+              <b>Sally Gao</b><br />
+              <span class="cap-role">Senior HR · Analytics · Insurance</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
 
-        <section id="work" class="content-section contrast-section">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="section-tag" data-i18n="work_tag">Selected Work</p>
-                    <h2 data-i18n="work_title">Solution spaces where operations, analytics, and digital execution meet.</h2>
-                </div>
+      <!-- STATS -->
+      <div class="stats">
+        <div class="wrap stats-grid">
+          <div class="stat">
+            <div class="num">13<em> yrs</em></div>
+            <p>At Kurihara Kogyo, Singapore — senior HR, analytics and insurance since 2013</p>
+          </div>
+          <div class="stat">
+            <div class="num">NUS</div>
+            <p>Bachelor of Information Technology, Business Analytics — graduated with Merit</p>
+          </div>
+          <div class="stat">
+            <div class="num">4</div>
+            <p>Portfolio projects &amp; demos — benefits platforms, workforce analytics, automation &amp; shared expenses</p>
+          </div>
+          <div class="stat">
+            <div class="num">3</div>
+            <p>Working languages — English, Mandarin and Korean</p>
+          </div>
+        </div>
+      </div>
 
-                <div class="project-grid">
-                    <article class="project-card tilt-card reveal">
-                        <div class="project-head">
-                            <span class="project-index">01</span>
-                            <p class="project-label" data-i18n="project_1_label">Platform Design</p>
-                        </div>
-                        <h3 data-i18n="project_1_title">Insurance Benefits & Comparison Platform</h3>
-                        <p class="project-problem" data-i18n="project_1_problem">Scattered provider information created heavy admin effort, low transparency, and inefficient comparison cycles.</p>
-                        <p class="project-solution" data-i18n="project_1_solution">Structured the experience around role-based access, quotation comparison, self-service visibility, and clearer benefit governance.</p>
-                        <p class="project-impact" data-i18n="project_1_impact">Result: Lower handling friction, better employee experience, and stronger policy clarity.</p>
-                    </article>
-
-                    <article class="project-card tilt-card reveal">
-                        <div class="project-head">
-                            <span class="project-index">02</span>
-                            <p class="project-label" data-i18n="project_2_label">Analytics Systems</p>
-                        </div>
-                        <h3 data-i18n="project_2_title">Workforce Analytics & Risk Dashboard</h3>
-                        <p class="project-problem" data-i18n="project_2_problem">Manual spreadsheets and fragmented reports made workforce trends and permit risks hard to monitor in time.</p>
-                        <p class="project-solution" data-i18n="project_2_solution">Consolidated KPI tracking, workforce metrics, compliance signals, and trend visibility into a cleaner decision layer.</p>
-                        <p class="project-impact" data-i18n="project_2_impact">Result: Faster reporting, earlier intervention, and more confident workforce planning.</p>
-                    </article>
-
-                    <article class="project-card tilt-card reveal">
-                        <div class="project-head">
-                            <span class="project-index">03</span>
-                            <p class="project-label" data-i18n="project_3_label">Automation</p>
-                        </div>
-                        <h3 data-i18n="project_3_title">Process Automation & AI-Assisted Workflows</h3>
-                        <p class="project-problem" data-i18n="project_3_problem">Repetitive reporting and manual data handling consumed capacity and introduced inconsistency.</p>
-                        <p class="project-solution" data-i18n="project_3_solution">Applied automation logic and AI-assisted workflow support to remove repetitive load and improve handoff quality.</p>
-                        <p class="project-impact" data-i18n="project_3_impact">Result: More consistent output, reduced manual effort, and more room for higher-value work.</p>
-                    </article>
-
-                    <article class="project-card tilt-card reveal">
-                        <div class="project-head">
-                            <span class="project-index">04</span>
-                            <p class="project-label" data-i18n="project_4_label">Governance</p>
-                        </div>
-                        <h3 data-i18n="project_4_title">Security Governance & Contingency Planning</h3>
-                        <p class="project-problem" data-i18n="project_4_problem">As processes became more digital, resilience gaps, cyber exposure, and control design became more material.</p>
-                        <p class="project-solution" data-i18n="project_4_solution">Embedded security-by-design thinking, access structure, auditability, and continuity principles into solution framing.</p>
-                        <p class="project-impact" data-i18n="project_4_impact">Result: Stronger accountability, better resilience, and reduced governance blind spots.</p>
-                    </article>
-                </div>
+      <!-- PROFILE -->
+      <section class="block" id="profile">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-label label">Profile</p>
+            <h2>Senior HR judgement, sharpened by analytics and insurance expertise.</h2>
+          </div>
+          <div class="sec-body">
+            <p class="side-note">Working style — very hands-on, grounded in business reality, structured in execution, and selective about where technology actually adds value.</p>
+            <div class="prose">
+              <p>My work spans <strong>project-site execution and headquarters coordination</strong> — and I carry the <strong>decisions and strategy</strong> that would normally sit with a manager. That gives me a practical understanding of workflow pressure, reporting friction, resource trade-offs and organisational blind spots.</p>
+              <p>Formal study in business analytics, together with years of hands-on <strong>insurance and benefits</strong> work, sharpened that foundation. The result is a profile that combines <strong>senior HR judgement with technical and analytical capability</strong>.</p>
+              <p>I am <strong>very hands-on</strong> — I build, test and fix things myself rather than directing from a distance. I am interested in systems that improve speed and visibility across the employee lifecycle. <strong>Technology should clarify work, not decorate it.</strong></p>
             </div>
-        </section>
+          </div>
 
-        <section id="capabilities" class="content-section">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="section-tag" data-i18n="capabilities_tag">Capabilities</p>
-                    <h2 data-i18n="capabilities_title">A capability stack built for transformation work that has to survive real operating conditions.</h2>
-                </div>
+          <div style="height:52px"></div>
 
-                <div class="capability-grid">
-                    <article class="capability-card reveal">
-                        <h3 data-i18n="cap_1_title">Business Analytics & Intelligence</h3>
-                        <p data-i18n="cap_1_text">Predictive analytics, KPI framing, dashboard strategy, reporting logic, and data storytelling for decision support.</p>
-                        <ul class="tag-list">
-                            <li>Python</li>
-                            <li>Pandas</li>
-                            <li>SQL</li>
-                            <li>Power BI</li>
-                            <li>Tableau</li>
-                            <li>Scikit-learn</li>
-                        </ul>
-                    </article>
+          <div class="layers">
+            <article class="layer">
+              <span class="no">01</span>
+              <h3>Analytics Layer</h3>
+              <p class="tag">Decision support</p>
+              <p>Dashboards, KPI architecture, business intelligence and predictive thinking — a cleaner decision layer for leaders.</p>
+            </article>
+            <article class="layer">
+              <span class="no">02</span>
+              <h3>Transformation Layer</h3>
+              <p class="tag">Change that lands</p>
+              <p>Digitisation, process redesign, workflow improvement and implementation support, grounded in how work really happens.</p>
+            </article>
+            <article class="layer">
+              <span class="no">03</span>
+              <h3>HR Systems Layer</h3>
+              <p class="tag">Systems that hold up</p>
+              <p>ERP and HRIS data migration, structured User Acceptance Testing (UAT), and HR system rollouts that hold up in daily use.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-                    <article class="capability-card reveal">
-                        <h3 data-i18n="cap_2_title">Application Systems & Automation</h3>
-                        <p data-i18n="cap_2_text">API thinking, workflow optimisation, internal tooling, solution architecture, and process digitisation.</p>
-                        <ul class="tag-list">
-                            <li>FastAPI</li>
-                            <li>Flask</li>
-                            <li>MySQL</li>
-                            <li>Docker</li>
-                            <li>GitHub</li>
-                            <li>HTML/CSS/JS</li>
-                        </ul>
-                    </article>
+      <!-- WORK -->
+      <section class="block alt" id="work">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-label label">Selected Work</p>
+            <h2>Solution spaces where decisions, analytics and digital execution meet.</h2>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <div class="work-top"><span class="work-cat">Platform Design</span><span class="work-no">01</span></div>
+              <h3>Insurance Benefits &amp; Comparison Platform</h3>
+              <p>Scattered provider information created heavy admin effort, low transparency and inefficient comparison cycles.</p>
+              <p>Structured the experience around role-based access, quotation comparison, self-service visibility and clearer benefit administration.</p>
+              <div class="video-wrap">
+                <iframe src="https://www.youtube-nocookie.com/embed/MjKkDLFAcKw" title="Demo video: Insurance Bidding Process" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              <p class="video-cap">This video walks through the Insurer Management Portal I built for managing insurance bidding end to end: the admin sets up a bidding round and manages employees and insurers, insurers log in and submit their quotes, and the admin compares all quotes and awards the bid to the lowest bidder. All data shown is demo data. <a href="https://youtu.be/MjKkDLFAcKw" target="_blank" rel="noopener">Open on YouTube</a></p>
+              <div class="result"><b>Result</b>Lower handling friction, better employee experience and stronger policy clarity.</div>
+            </article>
+            <article class="work-card">
+              <div class="work-top"><span class="work-cat">Analytics Systems</span><span class="work-no">02</span></div>
+              <h3>Workforce Analytics &amp; KPI Dashboard</h3>
+              <p>Manual spreadsheets and fragmented reports made workforce trends and work-pass expiry dates hard to monitor in time.</p>
+              <p>Consolidated KPI tracking, workforce metrics, compliance signals and trend visibility into a cleaner decision layer.</p>
+              <div class="result"><b>Result</b>Faster reporting, earlier intervention and more confident workforce planning.</div>
+            </article>
+            <article class="work-card">
+              <div class="work-top"><span class="work-cat">Automation</span><span class="work-no">03</span></div>
+              <h3>Process Automation &amp; AI-Assisted Workflows</h3>
+              <p>Repetitive reporting and manual data handling consumed capacity and introduced inconsistency.</p>
+              <p>Applied automation logic and AI-assisted workflow support to remove repetitive load and improve handoff quality.</p>
+              <div class="video-wrap">
+                <iframe src="https://www.youtube-nocookie.com/embed/U3qNGtCXmAM" title="Demo video: Work Permit Renewal Automation — Excel VBA &amp; Outlook" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              <p class="video-cap">Work permit renewals are a regular part of my HR work. In this demo, I show the automated workflow I designed and developed using Excel VBA and Outlook: I enter the employee codes, and the system retrieves the relevant renewal records and generates a standardised email draft, which I review before sending. <a href="https://youtu.be/U3qNGtCXmAM" target="_blank" rel="noopener">Open on YouTube</a></p>
+              <div class="result"><b>Result</b>More consistent output, reduced manual effort and more room for higher-value work.</div>
+            </article>
+          </div>
 
-                    <article class="capability-card reveal">
-                        <h3 data-i18n="cap_3_title">Risk Management & Governance</h3>
-                        <p data-i18n="cap_3_text">Risk assessment, continuity planning, security governance, compliance-aware process design, and control discipline.</p>
-                        <ul class="tag-list">
-                            <li>ISO 27001</li>
-                            <li>NIST CSF</li>
-                            <li>CIS Controls</li>
-                            <li>PDPA</li>
-                        </ul>
-                    </article>
+          <div class="demo-head"><span class="label">Project Demos</span></div>
+          <div class="demo-grid">
+            <article class="work-card">
+              <div class="work-top"><span class="work-cat">Course Project · Backend System</span><span class="work-no">05</span></div>
+              <h3>Shared Expense Management Platform</h3>
+              <p>An NUS course project: a backend system for shared expenses, modelled after Splitwise — recording group spending and working out who owes whom.</p>
+              <div class="video-wrap">
+                <iframe src="https://www.youtube-nocookie.com/embed/vXKaj_2H6EE" title="Demo video: Shared Expense Management Platform" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              <p class="video-cap">Watch the demo — recorded 13 Jul 2026. <a href="https://youtu.be/vXKaj_2H6EE" target="_blank" rel="noopener">Open on YouTube</a></p>
+              <div class="result"><b>Result</b>A working Splitwise-style backend, demonstrated end to end in the video above.</div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-                    <article class="capability-card reveal">
-                        <h3 data-i18n="cap_4_title">Experience Design & Business Framing</h3>
-                        <p data-i18n="cap_4_text">Information architecture, UX reasoning, requirement translation, prototype direction, and business-facing communication.</p>
-                        <ul class="tag-list">
-                            <li>Figma</li>
-                            <li>Wireframing</li>
-                            <li>Prototyping</li>
-                            <li>Process Mapping</li>
-                        </ul>
-                    </article>
-                </div>
+      <!-- CAPABILITIES -->
+      <section class="block" id="capabilities">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-label label">Capabilities</p>
+            <h2>A capability stack built for transformation work that has to survive real-world conditions.</h2>
+          </div>
+          <div class="cap-grid">
+            <article class="cap">
+              <h3>Business Analytics &amp; Intelligence</h3>
+              <p>Predictive analytics, KPI framing, dashboard strategy, reporting logic and data storytelling for decision support.</p>
+              <div class="chips">
+                <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span>
+                <span class="chip">R</span><span class="chip">Power BI</span><span class="chip">Tableau</span>
+                <span class="chip">Excel</span><span class="chip">Scikit-learn</span><span class="chip">XGBoost</span>
+                <span class="chip">Predictive Analytics</span><span class="chip">Machine Learning / AI</span><span class="chip">Data Visualisation</span>
+              </div>
+            </article>
+            <article class="cap">
+              <h3>People Analytics &amp; HR Insight</h3>
+              <p>Workforce analytics, KPI dashboards and HR reporting that support workforce planning and day-to-day people decisions.</p>
+              <div class="chips">
+                <span class="chip">Workforce Analytics</span><span class="chip">KPI Dashboards</span>
+                <span class="chip">HR Reporting</span><span class="chip">Workforce Planning</span>
+                <span class="chip">Insurance &amp; Benefits</span>
+              </div>
+            </article>
+            <article class="cap">
+              <h3>HR Systems, Migration &amp; UAT</h3>
+              <p>ERP and HRIS data migration, structured testing and process mapping for system change and rollouts.</p>
+              <div class="chips">
+                <span class="chip">ERP / HRIS Migration</span><span class="chip">UAT</span>
+                <span class="chip">Workday HCM — learning</span><span class="chip">Process Mapping</span>
+              </div>
+            </article>
+            <article class="cap">
+              <h3>Process Improvement &amp; Optimisation</h3>
+              <p>Mapping how work actually flows, redesigning the process around it and removing manual steps — digitising paper-based and repetitive work so improvements hold in daily use, not just on paper. Backed by formal training in business analysis and process management.</p>
+              <div class="chips">
+                <span class="chip">Process Mapping</span><span class="chip">Workflow Optimisation</span>
+                <span class="chip">Process Redesign</span><span class="chip">UAT</span>
+                <span class="chip">Digitising Manual Processes</span>
+              </div>
+            </article>
+            <article class="cap">
+              <h3>Application Systems &amp; Automation</h3>
+              <p>API thinking, workflow optimisation, internal tooling, solution architecture and process digitisation.</p>
+              <div class="chips">
+                <span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">SQLite</span>
+                <span class="chip">REST APIs</span><span class="chip">Git / GitHub</span><span class="chip">HTML / CSS</span>
+                <span class="chip">Workflow Automation</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COURSES & CERTIFICATIONS -->
+      <section class="block alt" id="learning">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-label label">Courses &amp; Certifications</p>
+            <h2>Recent Coursera certificates, ordered by relevance to analytics and transformation work.</h2>
+          </div>
+          <div class="learn-grid">
+            <article class="learn-card learn-card-wide">
+              <h3>Analytics &amp; BI</h3>
+              <p class="learn-sub">Power BI and business analysis — the most directly relevant to my target roles.</p>
+              <ul class="course-list">
+                <li class="course">
+                  <p class="course-title">Harnessing the Power of Data with Power BI</p>
+                  <p class="course-meta">Microsoft</p>
+                </li>
+                <li class="course">
+                  <p class="course-title">Extract, Transform and Load Data in Power BI</p>
+                  <p class="course-meta">Microsoft</p>
+                </li>
+                <li class="course">
+                  <p class="course-title">Data Modeling in Power BI</p>
+                  <p class="course-meta">Microsoft</p>
+                </li>
+                <li class="course">
+                  <p class="course-title">Business Analysis &amp; Process Management</p>
+                  <p class="course-meta">Coursera project</p>
+                </li>
+              </ul>
+            </article>
+            <article class="learn-card">
+              <h3>Strategy &amp; Transformation</h3>
+              <p class="learn-sub">Strategy, innovation and growth.</p>
+              <ul class="course-list">
+                <li class="course">
+                  <p class="course-title">Foundations of Strategic Management and Competitive Analysis — Specialization (3 courses)</p>
+                  <p class="course-meta">Sage Publications</p>
+                </li>
+                <li class="course">
+                  <p class="course-title">Drive Innovation and Growth — Specialization (4 courses)</p>
+                  <p class="course-meta">Harvard Business Review</p>
+                </li>
+              </ul>
+            </article>
+            <article class="learn-card">
+              <h3>Leadership &amp; AI</h3>
+              <p class="learn-sub">Leading teams, technology and organisational dynamics.</p>
+              <ul class="course-list">
+                <li class="course">
+                  <p class="course-title">Leading High-Performing Teams</p>
+                  <p class="course-meta">Harvard Business School Online</p>
+                </li>
+                <li class="course">
+                  <p class="course-title">Lead with Technology and AI</p>
+                  <p class="course-meta">Harvard Business Review</p>
+                </li>
+                <li class="course">
+                  <p class="course-title">Understanding Fundamental Power Dynamics — Specialization (2 courses)</p>
+                  <p class="course-meta">Harvard Business School Online</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAJECTORY -->
+      <section class="block" id="trajectory">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-label label">Trajectory</p>
+            <h2>A professional arc shaped by hands-on HR work, then sharpened by technology and analytics.</h2>
+          </div>
+          <div class="timeline">
+            <div class="t-row">
+              <div class="t-when">2013 — Present</div>
+              <div>
+                <h3>Senior HR — Analytics, Insurance &amp; Decision Support</h3>
+                <p class="org">Kurihara Kogyo Co., Ltd. · Singapore</p>
+                <p>Senior HR in the construction and engineering industry, across the full people agenda: day-to-day decisions and strategy, workforce data and reporting, insurance and benefits, and process improvement — the hands-on grounding behind every analytics and transformation project in this portfolio.</p>
+              </div>
             </div>
-        </section>
-
-        <section id="timeline" class="content-section contrast-section">
-            <div class="container timeline-shell">
-                <div class="section-heading">
-                    <p class="section-tag" data-i18n="timeline_tag">Trajectory</p>
-                    <h2 data-i18n="timeline_title">A professional arc shaped by operations, then sharpened by technology and analytics.</h2>
-                </div>
-
-                <div class="timeline-grid">
-                    <article class="timeline-card reveal">
-                        <span class="timeline-step">01</span>
-                        <h3 data-i18n="timeline_1_title">Operational Grounding</h3>
-                        <p data-i18n="timeline_1_text">Built firsthand awareness of coordination demands, field execution constraints, and organisational reporting realities.</p>
-                    </article>
-
-                    <article class="timeline-card reveal">
-                        <span class="timeline-step">02</span>
-                        <h3 data-i18n="timeline_2_title">Analytical Expansion</h3>
-                        <p data-i18n="timeline_2_text">Pursued formal study in information technology and business analytics to strengthen data, systems, and technical reasoning.</p>
-                    </article>
-
-                    <article class="timeline-card reveal">
-                        <span class="timeline-step">03</span>
-                        <h3 data-i18n="timeline_3_title">Digital Execution</h3>
-                        <p data-i18n="timeline_3_text">Applied that combination to workflow design, dashboards, automation concepts, and governance-aware digital solutions.</p>
-                    </article>
-
-                    <article class="timeline-card reveal">
-                        <span class="timeline-step">04</span>
-                        <h3 data-i18n="timeline_4_title">Current Direction</h3>
-                        <p data-i18n="timeline_4_text">Focused on creating scalable business systems that feel practical, intelligent, and operationally credible.</p>
-                    </article>
-                </div>
-
-                <article class="education-panel reveal">
-                    <p class="section-tag" data-i18n="education_tag">Academic Foundation</p>
-                    <h3 data-i18n="education_title">National University of Singapore – Bachelor of Information Technology (Business Analytics)</h3>
-                    <p data-i18n="education_intro">To complement over a decade of hands-on management and operational experience, I pursued a Bachelor of Information Technology at the National University of Singapore (NUS), ranked 8th in the world and 1st in Asia in the QS World University Rankings 2026. NUS is widely recognised for producing industry-ready graduates and maintaining strong partnerships with global enterprises, government agencies, and research institutions.</p>
-                    <p class="education-degree" data-i18n="education_degree">This academic journey has equipped me with practical capabilities in:</p>
-                    <ul class="education-list">
-                        <li data-i18n="edu_list_1">Business Analytics</li>
-                        <li data-i18n="edu_list_2">Artificial Intelligence</li>
-                        <li data-i18n="edu_list_3">Data-Driven Decision Making</li>
-                        <li data-i18n="edu_list_4">Automation & Process Optimisation</li>
-                        <li data-i18n="edu_list_5">Software Application Development</li>
-                        <li data-i18n="edu_list_6">Enterprise Digital Transformation</li>
-                    </ul>
-                    <p data-i18n="education_closing">By combining operational expertise with modern technology skills, I am able to translate business requirements into practical digital solutions, helping organisations improve productivity, reduce costs, strengthen decision-making, and accelerate transformation initiatives.</p>
-                </article>
+            <div class="t-row">
+              <div class="t-when">2023 — 2026</div>
+              <div>
+                <h3>Bachelor of Information Technology — Business Analytics</h3>
+                <p class="org">National University of Singapore · Graduated with Merit</p>
+                <p>NUS&rsquo;s part-time Bachelor of Information Technology for working professionals, taken on the Business Analytics track. My study covered Machine Learning &amp; AI, Data Management &amp; Visualisation, Predictive Analytics, Data Mining and Application Development &mdash; the analytical toolkit behind the dashboards, reporting and automation in this portfolio.</p>
+              </div>
             </div>
-        </section>
-
-        <section id="contact" class="content-section contact-section">
-            <div class="container contact-panel reveal">
-                <div class="contact-copy">
-                    <p class="section-tag" data-i18n="contact_tag">Contact</p>
-                    <h2 data-i18n="contact_title">Open to meaningful conversations around analytics, transformation, automation, and operational improvement.</h2>
-                    <p data-i18n="contact_text">Replace the placeholders with your real contact details and this becomes a polished professional landing space.</p>
-                </div>
-
-                <div class="contact-actions">
-                    <a class="button button-primary" href="mailto:your-email@example.com" data-i18n="contact_email">Add Your Email</a>
-                    <a class="button button-secondary" href="#" aria-disabled="true" data-i18n="contact_linkedin">Add LinkedIn</a>
-                    <a class="button button-ghost" href="#" aria-disabled="true" data-i18n="contact_github">Add GitHub</a>
-                </div>
+            <div class="t-row">
+              <div class="t-when">2020 — 2023</div>
+              <div>
+                <h3>Diploma in Business Practice — International HR Management</h3>
+                <p class="org">Republic Polytechnic · Singapore</p>
+                <p>A business and HR foundation that formalised a decade of practice in people management and organisational processes.</p>
+              </div>
             </div>
-        </section>
+            <div class="t-row">
+              <div class="t-when">2005 — 2008</div>
+              <div>
+                <h3>SCS Executive</h3>
+                <p class="org">DHL Global Forwarding · Suzhou</p>
+                <p>Early-career grounding in logistics coordination — firsthand awareness of field execution constraints and organisational reporting realities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <div class="contact" id="contact">
+        <div class="wrap contact-in">
+          <div>
+            <h2>Open to new opportunities in people analytics, business intelligence and digital transformation.</h2>
+            <p>Working in senior HR in the construction and engineering industry, I am open to new opportunities in these fields. Please note that three months&rsquo; notice is required to leave my current role.</p>
+          </div>
+          <ul class="contact-list">
+            <li>
+              <span class="k">Email</span>
+              <a href="mailto:sunndygo@gmail.com">sunndygo@gmail.com</a>
+              <button class="copy-btn" id="copyEmail" type="button">Copy</button><span class="copy-note" id="copyNote" aria-live="polite"></span>
+            </li>
+            <li>
+              <span class="k">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/lin-zhi-a1a44212b" target="_blank" rel="noopener">linkedin.com/in/lin-zhi-a1a44212b</a>
+            </li>
+            <li>
+              <span class="k">Website</span>
+              <a href="https://sally-gaohuang.github.io/portfolio-2026/" target="_blank" rel="noopener">sally-gaohuang.github.io/portfolio-2026</a>
+              <span class="small" style="display:block;color:var(--on-navy-soft);margin-top:3px">Personal profile — see here for full details</span>
+            </li>
+            <li>
+              <span class="k">Location</span>
+              <span class="val">Based in Singapore · Available for business travel</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="site">
+        <div class="wrap disclaimer-wrap">
+          <p class="disclaimer">&copy; 2026 Sally Gao. All rights reserved. The information on this page is personal. It may not be reproduced, excerpted, forwarded or altered without authorisation.</p>
+        </div>
+      </footer>
+
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-row">
-            <p>&copy; 2026 Sally Gao</p>
-            <p data-i18n="footer_text">Strategy, analytics, and systems thinking aligned to business value.</p>
-        </div>
-    </footer>
+    <script>
+      // Light copy deterrent: no right-click / long-press context menu.
+      // Normal taps and clicks (links, buttons, videos) are unaffected.
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
-    <script src="js/main.js"></script>
-</body>
+      // Block clipboard copy/cut and drag-out of page content (including
+      // the portrait). The email Copy button is the one exception: it
+      // raises a short-lived flag while it writes to the clipboard.
+      document.addEventListener('copy', function (e) { if (!window.__sgAllowCopy) e.preventDefault(); });
+      document.addEventListener('cut', function (e) { e.preventDefault(); });
+      document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      // Highlight the nav link for the section currently in view.
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('nav.main a'));
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        if (!('IntersectionObserver' in window)) return;
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              links.forEach(function (a) { a.classList.remove('active'); });
+              var link = map[e.target.id];
+              if (link) link.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        ['profile', 'work', 'capabilities', 'learning', 'trajectory', 'contact'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) obs.observe(el);
+        });
+      })();
+
+      // Copy email with in-page feedback (no alert dialogs in this shell).
+      (function () {
+        var btn = document.getElementById('copyEmail');
+        var note = document.getElementById('copyNote');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var email = 'sunndygo@gmail.com';
+          function done() {
+            note.textContent = 'Copied';
+            setTimeout(function () { note.textContent = ''; }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            window.__sgAllowCopy = true;
+            try { document.execCommand('copy'); done(); } catch (e) { note.textContent = email; }
+            window.__sgAllowCopy = false;
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+    </script>
+  </body>
 </html>
